@@ -26,10 +26,10 @@ const round = (n: number) => Math.round(n * 100) / 100;
 // A code counts once. Codes are matched without regard to case or spaces.
 function normalizeCodes(codes: string[]): string[] {
   const applied: string[] = [];
-  for (const raw of new Set(codes)) {
+  for (const raw of codes) {
     const code = raw.trim().toUpperCase();
     if (!(code in DISCOUNT_CODES)) throw new Error(`unknown discount code: ${raw}`);
-    applied.push(code);
+    if (!applied.includes(code)) applied.push(code);
   }
   return applied;
 }
